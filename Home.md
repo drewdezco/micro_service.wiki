@@ -278,6 +278,7 @@ This project is open source and available for educational and portfolio purposes
 
 **Drew Dezco**
 - GitHub: [@drewdezco](https://github.com/drewdezco)
+
 **Skoyer**
 - GitHub: [@skoyer](https://github.com/skoyer)
 
