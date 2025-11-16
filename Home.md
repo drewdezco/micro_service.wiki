@@ -44,7 +44,7 @@ This is a FastAPI-based microservice that classifies text as toxic or non-toxic 
 4. **Start the server**
    ```bash
    cd src
-   uvicorn app:app --reload
+   uvicorn src.app:app --reload
    ```
 
 5. **Access the API**
