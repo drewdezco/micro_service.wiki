@@ -5,7 +5,8 @@
  4.  **Add classical ML models (LogReg, SVM, RF, GBM)**
  5.  **Add transformer-based models (DistilBERT/BERT)**
  6.  **Run benchmarks & generate comparison reports (tables/plots)**
- You can iterate through this loop as you grow the project.--
+ You can iterate through this loop as you grow the project.
+
 ### 1 Add & Curate More Data
  Goal: Move from “toy” scale (10 samples) to something meaningful.-  **Collect more labeled examples**
   - Toxic vs. non-toxic.
@@ -27,7 +28,6 @@
    ├─ val.csv
    └─ test.csv
  ```
---
 ### 2 Standardize Data Loading & Preprocessing
  Goal: One source of truth for data splits and preprocessing used by all models.-  **Create data loader utilities** (e.g. `data/loaders.py`):
   - `load_train_val_test()`
@@ -38,7 +38,7 @@
     - Tokenization handled via `TfidfVectorizer` or similar in the pipeline.
   - For transformers:
     - Use HF tokenizers, but keep the **text cleaning rules consistent** (if you apply any).
---
+
 ### 3 Common Evaluation & Reporting Framework
  Goal: Every model is evaluated the same way and produces comparable 
 metrics.-  Create an `evaluation/` module:
@@ -60,7 +60,8 @@ metrics.-  Create an `evaluation/` module:
         ```-  **Define a common prediction interface**:
   - Every model class should implement:
     - `predict(texts: List[str]) -> List[int]` (or probabilities if needed).
-  - This makes the benchmark & reporting code model-agnostic.--
+  - This makes the benchmark & reporting code model-agnostic.
+
 ### 4 Add Classical ML Models for Comparison
  Goal: Expand beyond the baseline logistic regression.-  In `models/`, create something like `sklearn_models.py`:
   - Models to include:
@@ -73,7 +74,8 @@ metrics.-  Create an `evaluation/` module:
   - Use `GridSearchCV` / `RandomizedSearchCV` with:
     - Parameters for `C`, `max_depth`, `n_estimators`, `ngram_range`, etc.
   - Save best models to `models/artifacts/`, e.g. `logreg_tfidf.pkl`.
- This gives you multiple **classic baselines** to compare.--
+ This gives you multiple **classic baselines** to compare.
+
 ### 5 Add Transformer-Based Models
  Goal: Compare modern NLP models with classic ML.-  Models to add:
   - `distilbert-base-uncased`
@@ -89,7 +91,7 @@ metrics.-  Create an `evaluation/` module:
   -  Metrics (same as classic models).
   -  Inference time per sample / batch.
   -  Model size and resource needs.
---
+
 ### 6 Benchmark & Reporting Capability
  Goal: One command to compare all models + generate a report.
  ####  Benchmark Script
@@ -112,7 +114,7 @@ metrics.-  Create an `evaluation/` module:
  .90,0.95,5.20
  bert_base,0.94,0.92,0.90,0.91,0.96,9.80
  ```
---
+
 ###  Reporting: How to Compare Models
  Once benchmarks are generated, you can:-  **Include a comparison table in your docs** (manually or auto-generated):
  |  Model                |  Accuracy |  Precision |  Recall |  F1 |  ROC-AUC |  Inference (ms/
@@ -127,7 +129,7 @@ ally: generate plots** (e.g. bar charts of F1-score vs. inference time) and save
  img/` for visual comparison.
 <img width="923" height="330" alt="image" src="https://github.com/user-attachments/assets/a90a2d49-7b5c-4a4c-b416-f1202c1ca67e" />
 
---
+
 ###  Recommended Step-by-Step Order (TL;DR)
  1.  **Expand and clean your dataset**, create stable `train/val/test` splits.
  2.  **Implement common data loaders & evaluation helpers**.
