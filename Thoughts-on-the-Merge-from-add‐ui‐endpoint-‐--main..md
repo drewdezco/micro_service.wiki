@@ -1,5 +1,6 @@
 ### This was the Screenshot I was looking at:
-<img width="1899" height="613" alt="image" src="https://github.com/user-attachments/assets/113174b1-069b-4559-aa40-67948b14dcc0" />
+<img width="828" height="690" alt="image" src="https://github.com/user-attachments/assets/7959f7fb-e242-44cf-a407-efa6e980830d" />
+
 
 ## This did not make sense to me, so I asked ChatGPT:
 
