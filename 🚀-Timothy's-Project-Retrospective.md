@@ -68,6 +68,3 @@ Nothing here is “bad” — we had fun, learned a ton, and built something int
 
 Great project, great lessons, great teamwork. 🚀
 
----
-
-If you'd like, I can also format this into a `RETROSPECTIVE.md` file with a header, footer, or table of contents.
